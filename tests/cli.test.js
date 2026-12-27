@@ -42,4 +42,15 @@ describe('CLI Integration Test', () => {
       fs.rmSync(tempDir, { recursive: true, force: true });
     }
   });
+
+  it('parses tokens --cost and --turns without treating values as directory paths', () => {
+    const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'rulesentry-cli-tok-'));
+    try {
+      const output = execFileSync('node', [cliPath, 'tokens', tempDir, '--cost', '2.50', '--turns', '100'], { encoding: 'utf-8' });
+      assert.ok(output.includes('2.5'));
+      assert.ok(output.includes('100 turns/day'));
+    } finally {
+      fs.rmSync(tempDir, { recursive: true, force: true });
+    }
+  });
 });

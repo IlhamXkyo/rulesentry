@@ -85,11 +85,24 @@ async function main() {
     if (val && !isNaN(Number(val))) turnsPerDay = Number(val);
   }
 
-  // Determine command and directory
+  // Determine command and directory while skipping values belonging to value-taking flags
   let command = 'check';
   let targetDir = process.cwd();
+  const valueFlags = new Set(['--cost', '--turns', '--out']);
+  const nonFlagArgs = [];
 
-  const nonFlagArgs = args.filter(a => !a.startsWith('-'));
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (valueFlags.has(a)) {
+      i++; // Skip the flag value argument
+      continue;
+    }
+    if (a.startsWith('-')) {
+      continue;
+    }
+    nonFlagArgs.push(a);
+  }
+
   if (nonFlagArgs.length > 0) {
     const first = nonFlagArgs[0].toLowerCase();
     if (['check', 'list', 'tokens', 'init-ignore', 'export'].includes(first)) {

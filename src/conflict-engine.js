@@ -47,6 +47,8 @@ const CONFLICT_DIMENSIONS = [
 /**
  * Checks for direct semantic polarity: "always use X" vs "never use X"
  */
+const STOPWORDS = new Set(['the', 'a', 'an', 'this', 'that', 'these', 'those', 'it', 'its', 'your', 'our', 'their', 'to', 'for', 'in', 'on', 'with', 'be', 'all', 'any']);
+
 function findSemanticPolarityConflicts(rules) {
   const polarities = [];
   const extractedDirectives = [];
@@ -58,7 +60,7 @@ function findSemanticPolarityConflicts(rules) {
       if (!line || line.startsWith('#')) continue;
 
       const alwaysMatch = line.match(/\b(always|must|wajib|selalu)\s+(use|prefer|utilize|apply|implement|gunakan)\s+([a-zA-Z0-9_-]+)/i);
-      if (alwaysMatch) {
+      if (alwaysMatch && !STOPWORDS.has(alwaysMatch[3].toLowerCase())) {
         extractedDirectives.push({
           target: alwaysMatch[3].toLowerCase(),
           polarity: 'positive',
@@ -68,7 +70,7 @@ function findSemanticPolarityConflicts(rules) {
       }
 
       const neverMatch = line.match(/\b(never|do not|don't|dilarang|jangan|avoid)\s+(use|prefer|utilize|apply|implement|gunakan)\s+([a-zA-Z0-9_-]+)/i);
-      if (neverMatch) {
+      if (neverMatch && !STOPWORDS.has(neverMatch[3].toLowerCase())) {
         extractedDirectives.push({
           target: neverMatch[3].toLowerCase(),
           polarity: 'negative',

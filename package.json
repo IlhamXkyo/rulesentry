@@ -1,5 +1,5 @@
 {
-  "name": "rulesentry",
+  "name": "@ilhamxkyo/rulesentry",
   "version": "1.0.0",
   "description": "Zero-dependency CLI for auditing, benchmarking, and optimizing AI coding agent rules (.cursorrules, CLAUDE.md, copilot-instructions.md, AGENTS.md). Detects instruction contradictions, context window token bloat, dead globs, security leaks, and agent-ignore blind spots.",
   "type": "module",
@@ -7,8 +7,14 @@
   "bin": {
     "rulesentry": "./bin/rulesentry.js"
   },
+  "files": [
+    "bin",
+    "src",
+    "LICENSE",
+    "README.md"
+  ],
   "scripts": {
-    "test": "node --test tests/*.test.js",
+    "test": "node --test",
     "start": "node ./bin/rulesentry.js"
   },
   "repository": {
@@ -27,12 +33,11 @@
     "token-optimizer",
     "context-window"
   ],
-  "author": "IlhamXkyo",
+  "author": "IlhamXkyo <IlhamXkyo@users.noreply.github.com>",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/IlhamXkyo/rulesentry/issues"
   },
-  "homepage": "https://github.com/IlhamXkyo/rulesentry#readme",
   "engines": {
     "node": ">=18.0.0"
   }
